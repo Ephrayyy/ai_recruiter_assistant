@@ -1,0 +1,4 @@
+Ali a travaille sur des projets d'analyse de donnees avec Python, SQL, Pandas, Power BI et GitHub.
+Il a obtenu un master en data science et a construit des tableaux de bord pour le reporting metier.
+Il a 2 ans d'experience en stage et une premiere exposition a FastAPI et aux API.
+Ses projets academiques mettent en avant sa communication et sa resolution de problemes.

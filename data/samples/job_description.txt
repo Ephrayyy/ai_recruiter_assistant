@@ -1,0 +1,6 @@
+Nous recherchons un analyste de donnees en alternance avec de solides competences en Python et SQL.
+La connaissance de Power BI ou Tableau est requise.
+Une experience en machine learning, API, Git et outils cloud est un plus.
+Le candidat doit avoir un master en data science, business analytics ou informatique.
+Au moins 2 ans d'experience via des stages, projets ou alternances sont apprecies.
+De bonnes competences en communication et en resolution de problemes sont importantes.
