@@ -50,13 +50,13 @@ class LMStudioClient:
             raise LLMClientError(f"Erreur HTTP LM Studio: {exc.code} {details}") from exc
         except error.URLError as exc:
             raise LLMClientError(
-                "Impossible de joindre LM Studio. Verifiez que le serveur local est lance et que l'URL est correcte."
+                "Impossible de joindre LM Studio. Verifiez que le serveur local est lancé et que l'URL est correcte."
             ) from exc
 
         try:
             return body["choices"][0]["message"]["content"].strip()
         except (KeyError, IndexError, TypeError) as exc:
-            raise LLMClientError("Reponse LLM invalide ou incomplete.") from exc
+            raise LLMClientError("Réponse LLM invalide ou incomplète.") from exc
 
     def generate_candidate_analysis(
         self,
@@ -70,8 +70,8 @@ class LMStudioClient:
                 "role": "system",
                 "content": (
                     "Tu es un assistant RH francophone. "
-                    "Tu rediges une synthese concise, factuelle et explicable. "
-                    "Tu ne dois jamais inventer d'experience ni de competence absente des donnees."
+                    "Tu rédiges une synthèse concise, factuelle et explicable. "
+                    "Tu ne dois jamais inventer d'expérience ni de compétence absente des données."
                 ),
             },
             {
@@ -80,13 +80,13 @@ class LMStudioClient:
                     f"Fiche de poste :\n{job_description}\n\n"
                     f"Candidat : {candidate_name}\n"
                     f"CV :\n{cv_text}\n\n"
-                    f"Resultat de scoring : score={result.matching_score}, confiance={result.confidence_score}, "
+                    f"résultat de scoring : score={result.matching_score}, confiance={result.confidence_score}, "
                     f"decision={result.decision}\n"
                     f"Sous-scores : {json.dumps(result.component_scores, ensure_ascii=False)}\n"
-                    f"Competences alignees : {', '.join(result.matched_skills) or 'aucune'}\n"
-                    f"Competences manquantes : {', '.join(result.missing_skills) or 'aucune'}\n\n"
-                    "Redige en francais une synthese en 5 lignes maximum avec : "
-                    "resume du profil, adequation au poste, risque principal, recommandation d'entretien."
+                    f"Compétences alignées : {', '.join(result.matched_skills) or 'aucune'}\n"
+                    f"Compétences manquantes : {', '.join(result.missing_skills) or 'aucune'}\n\n"
+                    "édige en français une synthèse en 5 lignes maximum avec : "
+                    "résumé du profil, adéquation au poste, risque principal, recommandation d'entretien."
                 ),
             },
         ]
@@ -112,15 +112,15 @@ class LMStudioClient:
                 "role": "system",
                 "content": (
                     "Tu es un assistant RH francophone. "
-                    "Tu compares plusieurs candidats de facon concise, sans inventer d'informations."
+                    "Tu compares plusieurs candidats de façon concise, sans inventer d'informations."
                 ),
             },
             {
                 "role": "user",
                 "content": (
                     f"Fiche de poste :\n{job_description}\n\n"
-                    f"Resultats candidats :\n{json.dumps(serialized_results, ensure_ascii=False, indent=2)}\n\n"
-                    "Redige une synthese courte en francais avec : le meilleur profil, les ecarts majeurs entre candidats, "
+                    f"résultats candidats :\n{json.dumps(serialized_results, ensure_ascii=False, indent=2)}\n\n"
+                    "Rédige une synthèse courte en français avec : le meilleur profil, les écarts majeurs entre candidats, "
                     "et une recommandation de priorisation des entretiens."
                 ),
             },
